@@ -31,7 +31,7 @@ const {
 } = getSetting('ptwoo_shop_as_client_data');
 
 /**
- * Cross-bundle Shop as Client state.
+ * Cross-bundle Shop as Customer state.
  *
  * Stateless block checkout keeps no transient state on the server — it rides
  * each request instead. This single object is the client-side source of truth.
@@ -127,7 +127,7 @@ const Block = (props) => {
 	let Component = (
 		<div className={className}>
 			<CheckboxControl
-				label={__('Shop as client', 'shop-as-client')}
+				label={__('Shop as customer', 'shop-as-client')}
 				checked={shopAsClient}
 				onChange={(value) => {
 					setShopAsClient(value);

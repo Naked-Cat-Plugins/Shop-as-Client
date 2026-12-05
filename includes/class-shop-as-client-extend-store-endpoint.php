@@ -2,7 +2,7 @@
 /**
  * Class for extending the WooCommerce Store API (stateless block checkout).
  *
- * Shop as Client keeps NO transient state on the server. The state rides each
+ * Shop as Customer keeps NO transient state on the server. The state rides each
  * request instead:
  *
  *  - Cart phase: the block sends an `X-SAC-Active` HTTP header (via an
@@ -89,7 +89,7 @@ class ShopAsClient_Extend_Store_Endpoint {
 	 */
 	public function initialize() {
 
-		// Customer details sent while shopping as a client end up in the staff member's session.
+		// Customer details sent while shopping as a customer end up in the staff member's session.
 		add_action( 'woocommerce_store_api_cart_update_customer_from_request', array( $this, 'mark_session_customer' ) );
 
 		// Accept our `{ shopAsClient, createUser }` payload on the checkout
@@ -120,7 +120,7 @@ class ShopAsClient_Extend_Store_Endpoint {
 	public function checkout_schema() {
 		return array(
 			'shopAsClient' => array(
-				'description' => __( 'Whether the order is being placed shopping as a client.', 'shop-as-client' ),
+				'description' => __( 'Whether the order is being placed shopping as a customer.', 'shop-as-client' ),
 				'type'        => 'boolean',
 				'context'     => array( 'view', 'edit' ),
 				'readonly'    => false,
@@ -166,7 +166,7 @@ class ShopAsClient_Extend_Store_Endpoint {
 
 	/**
 	 * Note in the session that it holds a client's details, when the block checkout
-	 * updates the customer while shopping as a client.
+	 * updates the customer while shopping as a customer.
 	 *
 	 * @return void
 	 */
@@ -178,7 +178,7 @@ class ShopAsClient_Extend_Store_Endpoint {
 
 	/**
 	 * Suppress writes to the manager's own billing/shipping profile while
-	 * shopping as a client.
+	 * shopping as a customer.
 	 *
 	 * All WooCommerce block-checkout customer-profile writes (cart phase and
 	 * checkout phase) funnel through {add,update}_user_metadata for the current
@@ -207,7 +207,7 @@ class ShopAsClient_Extend_Store_Endpoint {
 		}
 
 		// The header is attacker-controllable, so it is not an authorization
-		// boundary: only suppress for a user actually allowed to shop as a client.
+		// boundary: only suppress for a user actually allowed to shop as a customer.
 		if ( ! shop_as_client_can_checkout() ) {
 			return $check;
 		}
@@ -232,7 +232,7 @@ class ShopAsClient_Extend_Store_Endpoint {
 	}
 
 	/**
-	 * Process a block-checkout order placed shopping as a client.
+	 * Process a block-checkout order placed shopping as a customer.
 	 *
 	 * @param  \WC_Order $order Order object.
 	 * @return void
@@ -269,7 +269,7 @@ class ShopAsClient_Extend_Store_Endpoint {
 				'shop_as_client_checkout_order_process_error',
 				sprintf(
 					/* translators: %s: error message */
-					esc_html__( 'Shop as Client failed to create user: %s', 'shop-as-client' ),
+					esc_html__( 'Shop as Customer failed to create user: %s', 'shop-as-client' ),
 					// Store API serializes this into a JSON response, so HTML-escaping
 					// is the wrong layer; sanitize the dynamic message instead.
 					sanitize_text_field( $user_id->get_error_message() ) // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped

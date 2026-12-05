@@ -1,4 +1,4 @@
-=== Shop as Client for WooCommerce - Manual, Phone & Email Orders ===
+=== Shop as Customer for WooCommerce - Manual, Phone & Email Orders ===
 Contributors: nakedcatplugins, webdados 
 Tags: ecommerce, customer, checkout, phone order, mail order
 Requires at least: 6.9
@@ -20,7 +20,7 @@ Do you take orders by phone, email, in-store, or through sales representatives v
 
 Do your staff need to place orders on behalf of customers?
 
-**Shop as Client for WooCommerce** allows store administrators and shop managers to create **manual orders directly from the frontend checkout**, using the exact same purchasing experience customers use.
+**Shop as Customer for WooCommerce** (formerly Shop as Client) allows store administrators and shop managers to create **manual orders directly from the frontend checkout**, using the exact same purchasing experience customers use.
 
 ==== Perfect for: ====
 
@@ -38,7 +38,7 @@ Instead of using the limited WooCommerce admin order screen, your staff can simp
 
 WooCommerce’s backend order editor does not always reproduce the real customer shopping experience.
 
-With Shop as Client, your staff members can:
+With Shop as Customer, your staff members can:
 
 * Add products to the cart normally
 * Use coupons and discounts
@@ -89,7 +89,7 @@ The [PRO add-on](https://wbds.pt/xeP) expands staff ordering workflows with powe
 * [Developer filter](https://gist.github.com/webdados/de05d48a99063ac25f6462b1dedba2ee) to add custom fields to the automatically filled checkout details
 * [User Switching](https://wordpress.org/plugins/user-switching/) integration, to benefit from the fact that the customer is logged in, and still use our plugin functionalities, like the payment request gateway, cart price editing and seller tracking
 * Start the order with a blank checkout form
-* Set default values for the “Shop as client” and “Create user” fields
+* Set default values for the “Shop as customer” and “Create user” fields
 * Automatically update the customer details on their profile after checking out
 * Get custom fields from:
 	* [Simple Checkout Fields Manager for WooCommerce](https://wbds.pt/lGG)
@@ -103,7 +103,7 @@ The [PRO add-on](https://wbds.pt/xeP) expands staff ordering workflows with powe
 
 === Ideal use cases ===
 
-Shop as Client is widely used by stores that need assisted ordering:
+Shop as Customer is widely used by stores that need assisted ordering:
 
 * Retail stores taking phone orders
 * Shops receiving orders by email
@@ -115,7 +115,7 @@ Shop as Client is widely used by stores that need assisted ordering:
 
 === Built for real WooCommerce workflows ===
 
-Unlike backend order creation, Shop as Client keeps your existing checkout logic intact:
+Unlike backend order creation, Shop as Customer keeps your existing checkout logic intact:
 
 * Payment gateways
 * Shipping rules
@@ -151,11 +151,11 @@ Already know our other WooCommerce (premium) plugins?
 
 == Installation ==
 
-* Use the included automatic install feature on your WordPress admin panel and search for “Shop as client”.
+* Use the included automatic install feature on your WordPress admin panel and search for “Shop as customer” (formerly “Shop as client”).
 
 == Frequently Asked Questions ==
 
-= How to set “Shop as client” to “No” by default? =
+= How to set “Shop as customer” to “No” by default? =
 
 Add [this](https://gist.github.com/webdados/fec5983b1be08dc09f290ce707a1bb44) to your (child) theme functions.php file, or use the [PRO add-on](https://wbds.pt/xeP).
 
@@ -163,9 +163,9 @@ Add [this](https://gist.github.com/webdados/fec5983b1be08dc09f290ce707a1bb44) to
 
 Add [this](https://gist.github.com/webdados/6e0f3cedb315bfdb9ac258bc6e630101) to your (child) theme functions.php file, or use the [PRO add-on](https://wbds.pt/xeP).
 
-= Which user roles have access to the “Shop as client” functionality? =
+= Which user roles have access to the “Shop as customer” functionality? =
 
-Administrators and Shop managers can use “Shop as client” on the checkout.
+Administrators and Shop managers can use “Shop as customer” on the checkout.
 Add [this](https://gist.github.com/webdados/0f1a8e5ca2cd98276a9ae73918e9b842) to your (child) theme functions.php file if you want to allow other user roles to use this functionality.
 
 = I’m giving discounts user or user role-based. Will this work? =
@@ -204,6 +204,9 @@ You can report any security bugs found in the source code of this plugin through
 Check out the [PRO add-on FAQs](https://nakedcatplugins.com/faqs/shop-as-client-for-woocommerce-pro-add-on-faq/?utm_source=wordpress.org&utm_medium=link&utm_campaign=shopasclient_woocommerce_plugin).
 
 == Changelog ==
+
+= 8.9 - TBA =
+* [TWEAK] The plugin is now called Shop as Customer for WooCommerce (formerly Shop as Client), and “Shop as client” on the checkout now reads “Shop as customer”. Nothing changes in how it works, and all settings are kept
 
 = 8.8 - 2026-11-28 =
 * [FIX] After placing an order for a customer, or leaving the checkout without placing it, the staff member's next checkout no longer opens with that customer's email and addresses

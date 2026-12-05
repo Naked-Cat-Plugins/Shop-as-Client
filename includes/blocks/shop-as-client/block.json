@@ -2,7 +2,7 @@
 	"apiVersion": 2,
 	"name": "woocommerce/ptwoo-shop-as-client",
 	"version": "0.1.0",
-	"title": "Shop As Client",
+	"title": "Shop as Customer",
 	"category": "woocommerce",
 	"description": "",
 	"supports": {

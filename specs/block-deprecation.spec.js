@@ -1,5 +1,5 @@
 /**
- * Checkout pages saved before 8.0 store the Shop as Client step as an empty wrapper div. Since 8.0
+ * Checkout pages saved before 8.0 store the Shop as Customer step as an empty wrapper div. Since 8.0
  * the block saves no markup, so without a deprecation the editor reported the step as invalid
  * ("This block contains unexpected or invalid content").
  */

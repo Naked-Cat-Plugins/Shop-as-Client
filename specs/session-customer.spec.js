@@ -1,7 +1,7 @@
 /**
- * After a Shop as Client order, the staff member's next checkout must not open with the client's
+ * After a Shop as Customer order, the staff member's next checkout must not open with the client's
  * details. WooCommerce copies the posted address into the logged-in user's session customer, and
- * Shop as Client stops the staff member's own details from being updated, so without
+ * Shop as Customer stops the staff member's own details from being updated, so without
  * shop_as_client_restore_session_customer() the session kept the client's email and addresses.
  */
 const { test, expect } = require( '@playwright/test' );
@@ -47,7 +47,7 @@ test.afterAll( () => {
 	}
 } );
 
-test( 'a classic Shop as Client order leaves the staff member their own details for the next checkout', async ( { page } ) => {
+test( 'a classic Shop as Customer order leaves the staff member their own details for the next checkout', async ( { page } ) => {
 	const clientEmail = `${ client.login }@example.com`;
 
 	await nc.login( page );
@@ -106,7 +106,7 @@ test( 'a classic Shop as Client order leaves the staff member their own details 
 	await expect( email ).not.toHaveValue( clientEmail );
 } );
 
-test( 'a block Shop as Client checkout left without ordering does not reopen with the client\'s details', async ( { page } ) => {
+test( 'a block Shop as Customer checkout left without ordering does not reopen with the client\'s details', async ( { page } ) => {
 	const clientEmail = `${ client.login }@example.com`;
 	const cartReady = () => window.wp?.data?.select( 'wc/store/cart' )?.hasFinishedResolution( 'getCartData' );
 
@@ -117,7 +117,7 @@ test( 'a block Shop as Client checkout left without ordering does not reopen wit
 	await page.waitForFunction( cartReady );
 	await page.waitForTimeout( 1000 );
 
-	await page.getByLabel( 'Shop as client', { exact: true } ).check();
+	await page.getByLabel( 'Shop as customer', { exact: true } ).check();
 	const city = page.locator( '#shipping-city' );
 	// Typing can be lost while the block checkout is still starting up, so retry until the client's details reach the session.
 	await expect( async () => {

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Shop as Client for WooCommerce - Manual, Phone & Email Orders 8.0.2\n"
+"Project-Id-Version: Shop as Customer for WooCommerce - Manual, Phone & Email Orders 8.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shop-as-client\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: shop-as-client.php:3
-msgid "Shop as Client for WooCommerce - Manual, Phone & Email Orders"
+msgid "Shop as Customer for WooCommerce - Manual, Phone & Email Orders"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -40,7 +40,7 @@ msgid "https://nakedcatplugins.com/"
 msgstr ""
 
 #: includes/class-shop-as-client-extend-store-endpoint.php:122
-msgid "Whether the order is being placed shopping as a client."
+msgid "Whether the order is being placed shopping as a customer."
 msgstr ""
 
 #: includes/class-shop-as-client-extend-store-endpoint.php:129
@@ -51,7 +51,7 @@ msgstr ""
 #: includes/class-shop-as-client-extend-store-endpoint.php:259
 #: shop-as-client.php:475
 #, php-format
-msgid "Shop as Client failed to create user: %s"
+msgid "Shop as Customer failed to create user: %s"
 msgstr ""
 
 #: shop-as-client.php:83
@@ -65,7 +65,7 @@ msgstr ""
 #: shop-as-client.php:112
 #: shop-as-client.php:131
 #: shop-as-client.php:654
-msgid "Shop as Client"
+msgid "Shop as Customer"
 msgstr ""
 
 #. translators: %1$s: link open, %2$s: link close
@@ -81,7 +81,7 @@ msgid " (opens in a new tab)"
 msgstr ""
 
 #: shop-as-client.php:140
-msgid "Shop as client field default"
+msgid "Shop as customer field default"
 msgstr ""
 
 #: shop-as-client.php:144
@@ -158,7 +158,7 @@ msgstr ""
 #: build/ptwoo-shop-as-client-block.js:1
 #: includes/blocks/shop-as-client/attributes.js:20
 #: includes/blocks/shop-as-client/block.js:130
-msgid "Shop as client"
+msgid "Shop as customer"
 msgstr ""
 
 #: shop-as-client.php:361
@@ -191,7 +191,7 @@ msgid "Get the PRO add-on to fix this"
 msgstr ""
 
 #: shop-as-client.php:709
-msgid "<strong>Shop as client</strong><br/>Since WooCommerce 7.8.1 only the order owner/customer is able to see the \"Order received\" details."
+msgid "<strong>Shop as customer</strong><br/>Since WooCommerce 7.8.1 only the order owner/customer is able to see the \"Order received\" details."
 msgstr ""
 
 #: simple_order_approval_nag/simple_order_approval_nag.php:29
@@ -241,5 +241,5 @@ msgstr ""
 
 #: includes/blocks/shop-as-client/block.json
 msgctxt "block title"
-msgid "Shop As Client"
+msgid "Shop as Customer"
 msgstr ""

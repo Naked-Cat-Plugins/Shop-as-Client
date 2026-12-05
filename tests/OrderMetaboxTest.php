@@ -1,6 +1,6 @@
 <?php
 /**
- * The Shop as Client box on the order edit screen.
+ * The Shop as Customer box on the order edit screen.
  *
  * @package ShopAsClient
  */
@@ -27,13 +27,13 @@ class OrderMetaboxTest extends NakedCat_Tests_TestCase {
 	 */
 	public function test_order_not_placed_as_client_says_no() {
 		$html = $this->render( $this->make_order() );
-		$this->assertStringContainsString( 'Shop as client', $html );
+		$this->assertStringContainsString( 'Shop as customer', $html );
 		$this->assertStringContainsString( 'No', $html );
 		$this->assertStringNotContainsString( 'Order handled by', $html );
 	}
 
 	/**
-	 * An order placed as a client says yes and names the staff member who handled it.
+	 * An order placed as a customer says yes and names the staff member who handled it.
 	 */
 	public function test_order_placed_as_client_shows_the_handler() {
 		$handler = $this->make_user( 'shop_manager', array( 'display_name' => 'Handler Person' ) );
@@ -48,7 +48,7 @@ class OrderMetaboxTest extends NakedCat_Tests_TestCase {
 	}
 
 	/**
-	 * Pro's extra details only appear on orders placed as a client.
+	 * Pro's extra details only appear on orders placed as a customer.
 	 */
 	public function test_after_order_details_only_runs_for_orders_placed_as_client() {
 		$calls = 0;

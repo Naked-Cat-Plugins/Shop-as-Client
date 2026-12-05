@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:          Shop as Client for WooCommerce - Manual, Phone & Email Orders
+ * Plugin Name:          Shop as Customer for WooCommerce - Manual, Phone & Email Orders
  * Plugin URI:           https://nakedcatplugins.com/product/shop-as-client-for-woocommerce-pro-add-on/
  * Description:          Create manual, phone, POS, or email orders in WooCommerce. Shop admins and staff can place customer orders directly from the frontend checkout.
  * Version:              8.8
@@ -129,8 +129,8 @@ add_action(
 				}
 				$command = array(
 					'name'        => 'shop-as-client/settings',
-					'label'       => __( 'Shop as Client: Settings', 'shop-as-client' ),
-					'searchLabel' => __( 'Shop as Client settings, manual orders, phone orders, orders placed by staff', 'shop-as-client' ),
+					'label'       => __( 'Shop as Customer: Settings', 'shop-as-client' ),
+					'searchLabel' => __( 'Shop as Customer settings, Shop as Client, manual orders, phone orders, orders placed by staff', 'shop-as-client' ),
 					'url'         => admin_url( 'admin.php?page=wc-settings&tab=account&section=shop_as_client' ),
 				);
 				wp_add_inline_script(
@@ -149,7 +149,7 @@ add_action(
 			add_filter(
 				'woocommerce_get_sections_account',
 				function ( $sections ) {
-					$sections['shop_as_client'] = __( 'Shop as Client', 'shop-as-client' );
+					$sections['shop_as_client'] = __( 'Shop as Customer', 'shop-as-client' );
 					return $sections;
 				}
 			);
@@ -168,16 +168,16 @@ add_action(
 				);
 				return array(
 					array(
-						'title' => __( 'Shop as Client', 'shop-as-client' ) . sprintf(
+						'title' => __( 'Shop as Customer', 'shop-as-client' ) . sprintf(
 							' (Free %s)',
 							SHOPASCLIENT_VERSION
 						),
 						'type'  => 'title',
 						'id'    => 'shop_as_client_options',
 					),
-					// Disabled fields here (shop as client default, create user field default, search on orders, update customer, clear checkout fields, Handler, cart price change)
+					// Disabled fields here (shop as customer default, create user field default, search on orders, update customer, clear checkout fields, Handler, cart price change)
 					array(
-						'title'             => __( 'Shop as client field default', 'shop-as-client' ),
+						'title'             => __( 'Shop as customer field default', 'shop-as-client' ),
 						'id'                => 'shop_as_client_pro_shop_as_client_default',
 						'type'              => 'select',
 						'options'           => array(
@@ -303,7 +303,7 @@ add_action(
 			);
 
 			/**
-			 * Can checkout with shop as client? - Should be used for both classic and blocks checkout
+			 * Can checkout with shop as customer? - Should be used for both classic and blocks checkout
 			 *
 			 * @param integer $user_id The user ID to check or null to check the current logged-in user.
 			 */
@@ -368,7 +368,7 @@ add_action(
 											sprintf(
 												/* translators: %1$s: plugin name, %2$s: required version, %3$s: current version */
 												__( '%1$s requires at least version %2$s of the PRO add-on. You have version %3$s. Please update or disable the PRO add-on.', 'shop-as-client' ),
-												'<strong>Shop as Client</strong>',
+												'<strong>Shop as Customer</strong>',
 												SHOPASCLIENT_FREE_REQUIRED_PRO,
 												$pro_version
 											)
@@ -393,9 +393,9 @@ add_action(
 			function shop_as_client_init_woocommerce_checkout_fields( $fields ) {
 				if ( shop_as_client_can_checkout() ) {
 					$priority = apply_filters( 'shop_as_client_field_priority', 990 );
-					// Shop as client?
+					// Shop as customer?
 					$fields['billing']['billing_shop_as_client'] = array(
-						'label'       => __( 'Shop as client', 'shop-as-client' ),
+						'label'       => __( 'Shop as customer', 'shop-as-client' ),
 						'required'    => true,
 						'class'       => apply_filters( 'shop_as_client_field_class', array( 'form-row-wide' ) ),
 						'input_class' => apply_filters( 'shop_as_client_field_input_class', array() ),
@@ -432,7 +432,7 @@ add_action(
 			add_filter( 'woocommerce_checkout_fields', 'shop_as_client_init_woocommerce_checkout_fields', PHP_INT_MAX );
 
 			/**
-			 * Force our field defaults - Shop as Client
+			 * Force our field defaults - Shop as Customer
 			 */
 			function shop_as_client_default_checkout_billing_shop_as_client() {
 				return apply_filters( 'shop_as_client_default_shop_as_client', 'yes' );
@@ -448,7 +448,7 @@ add_action(
 			add_filter( 'default_checkout_billing_shop_as_client_create_user', 'shop_as_client_default_checkout_billing_shop_as_client_create_user', 10, 0 );
 
 			/**
-			 * Get order "shop as client"
+			 * Get order "shop as customer"
 			 *
 			 * @param WC_Order $order The order.
 			 */
@@ -536,7 +536,7 @@ add_action(
 								} else {
 									$message = sprintf(
 										/* translators: %s: error message */
-										__( 'Shop as Client failed to create user: %s', 'shop-as-client' ),
+										__( 'Shop as Customer failed to create user: %s', 'shop-as-client' ),
 										$temp_user_id->get_error_message()
 									);
 									throw new Exception( esc_html( $message ) );
@@ -587,7 +587,7 @@ add_action(
 						)
 					);
 				} else {
-					$message = 'Shop as Client failed to create user: ' . $user_id->get_error_message();
+					$message = 'Shop as Customer failed to create user: ' . $user_id->get_error_message();
 					// We should notify the admin user somehow - WooCommerce already does that
 				}
 				return $user_id;
@@ -637,10 +637,10 @@ add_action(
 			add_action( 'woocommerce_checkout_update_order_meta', 'shop_as_client_woocommerce_checkout_update_order_meta', 10, 2 );
 
 			/**
-			 * Put the staff member's own saved details back into their session after a Shop as Client order.
+			 * Put the staff member's own saved details back into their session after a Shop as Customer order.
 			 *
 			 * WooCommerce copies the posted (client) address into the logged-in user's session customer, and
-			 * keeps using it while the user's profile is unchanged, which it is, because Shop as Client stops
+			 * keeps using it while the user's profile is unchanged, which it is, because Shop as Customer stops
 			 * the staff member's own details from being updated. Without this, the next checkout opens with
 			 * the previous client's email and addresses.
 			 * The existing WC()->customer object is changed, not replaced: WooCommerce saves that same object
@@ -674,7 +674,7 @@ add_action(
 
 			/**
 			 * Note in the staff member's session that it now holds a client's details.
-			 * Set on every checkout update made while shopping as a client, cleared by shop_as_client_restore_session_customer().
+			 * Set on every checkout update made while shopping as a customer, cleared by shop_as_client_restore_session_customer().
 			 */
 			function shop_as_client_mark_session_customer() {
 				if ( is_user_logged_in() && function_exists( 'WC' ) && WC()->session && shop_as_client_can_checkout() ) {
@@ -683,7 +683,7 @@ add_action(
 			}
 
 			/**
-			 * Classic checkout: an order review update made while shopping as a client puts the client's details in the session.
+			 * Classic checkout: an order review update made while shopping as a customer puts the client's details in the session.
 			 *
 			 * @param string $post_data The checkout form data, URL-encoded.
 			 */
@@ -715,7 +715,7 @@ add_action(
 			 * @param WC_Order $order The order.
 			 */
 			/**
-			 * Render the Shop as Client metabox content.
+			 * Render the Shop as Customer metabox content.
 			 *
 			 * @param WP_Post|WC_Order $post_or_order Post object (posts mode) or order object (HPOS mode).
 			 */
@@ -727,7 +727,7 @@ add_action(
 				$shop_as_client = shop_as_client_get_order_status( $order );
 				?>
 				<p>
-					<strong><?php esc_html_e( 'Shop as client', 'shop-as-client' ); ?>:</strong>
+					<strong><?php esc_html_e( 'Shop as customer', 'shop-as-client' ); ?>:</strong>
 					<br>
 					<?php $shop_as_client ? esc_html_e( 'Yes', 'shop-as-client' ) : esc_html_e( 'No', 'shop-as-client' ); ?>
 				</p>
@@ -793,7 +793,7 @@ add_action(
 					foreach ( array( 'shop_order', 'woocommerce_page_wc-orders' ) as $screen ) {
 						add_meta_box(
 							'shop-as-client',
-							__( 'Shop as Client', 'shop-as-client' ),
+							__( 'Shop as Customer', 'shop-as-client' ),
 							'shop_as_client_order_metabox',
 							$screen,
 							'side',
@@ -822,7 +822,7 @@ add_action(
 							if ( hash_equals( $order->get_order_key(), $key ) ) {
 								$order_customer_id = $order->get_customer_id();
 								if ( $order_customer_id && get_current_user_id() !== $order_customer_id ) {
-									// We're pretty sure there's no access right now, so we need also to make sure it's a shop as client order and the handler is logged in
+									// We're pretty sure there's no access right now, so we need also to make sure it's a shop as customer order and the handler is logged in
 									if ( $order->get_meta( '_billing_shop_as_client' ) === 'yes' && intval( $order->get_meta( '_billing_shop_as_client_handler_user_id' ) ) === intval( get_current_user_id() ) ) {
 										// We dealt with the order
 										return $order;
@@ -848,7 +848,7 @@ add_action(
 					<a href="<?php echo esc_url( SHOPASCLIENT_PRO_OUT_LINK ); ?>" class="button wc-forward" target="_blank">
 						<?php esc_html_e( 'Get the PRO add-on to fix this', 'shop-as-client' ); ?>
 					</a>
-					<?php echo wp_kses_post( __( '<strong>Shop as client</strong><br/>Since WooCommerce 7.8.1 only the order owner/customer is able to see the "Order received" details.', 'shop-as-client' ) ); ?>
+					<?php echo wp_kses_post( __( '<strong>Shop as customer</strong><br/>Since WooCommerce 7.8.1 only the order owner/customer is able to see the "Order received" details.', 'shop-as-client' ) ); ?>
 				</div>
 				<?php
 				return ob_get_clean();
@@ -934,7 +934,7 @@ add_action(
 							'<div class="notice notice-error"><p>%s</p></div>',
 							sprintf(
 								/* translators: %s: WooCommerce version */
-								__( '<strong>Shop as Client for WooCommerce</strong> requires <strong>WooCommerce %s</strong> or above.', 'shop-as-client' ),
+								__( '<strong>Shop as Customer for WooCommerce</strong> requires <strong>WooCommerce %s</strong> or above.', 'shop-as-client' ),
 								SHOPASCLIENT_REQUIRED_WC
 							)
 						)

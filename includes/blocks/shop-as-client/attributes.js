@@ -17,7 +17,7 @@ export default {
 	},
 	stepTitle: {
 		type: 'string',
-		default: __('Shop as client', 'shop-as-client'),
+		default: __('Shop as customer', 'shop-as-client'),
 	},
 	stepDescription: {
 		type: 'string',
