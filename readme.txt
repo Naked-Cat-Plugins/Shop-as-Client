@@ -1,6 +1,6 @@
 === Shop as Customer for WooCommerce - Manual, Phone & Email Orders ===
 Contributors: nakedcatplugins, webdados 
-Tags: ecommerce, customer, checkout, phone order, mail order
+Tags: shop as client, manual order, checkout, phone order, mail order
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,7 +8,7 @@ Stable tag: 8.8
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Create manual, phone, POS, or email orders in WooCommerce. Shop admins and staff can place customer orders directly from the frontend checkout.
+Create manual, phone, POS, or email orders in WooCommerce. Staff can place orders for any customer or client directly from the frontend checkout.
 
 == Description ==
 
@@ -113,6 +113,8 @@ Shop as Customer is widely used by stores that need assisted ordering:
 * Sales agents managing client purchases
 * Field sales representatives creating B2B orders
 
+B2B sales teams can also shop as a client for the businesses they sell to, with each sale attributed to the salesperson who placed it.
+
 === Built for real WooCommerce workflows ===
 
 Unlike backend order creation, Shop as Customer keeps your existing checkout logic intact:
@@ -154,6 +156,10 @@ Already know our other WooCommerce (premium) plugins?
 * Use the included automatic install feature on your WordPress admin panel and search for “Shop as customer” (formerly “Shop as client”).
 
 == Frequently Asked Questions ==
+
+= Is this the plugin that used to be called Shop as Client? =
+
+Yes. Shop as Client for WooCommerce was renamed to Shop as Customer for WooCommerce in version 9.0. It is the same plugin, and all your settings and orders are kept.
 
 = How to set “Shop as customer” to “No” by default? =
 
@@ -205,7 +211,7 @@ Check out the [PRO add-on FAQs](https://nakedcatplugins.com/faqs/shop-as-client-
 
 == Changelog ==
 
-= 8.9 - TBA =
+= TBA =
 * [TWEAK] The plugin is now called Shop as Customer for WooCommerce (formerly Shop as Client), and “Shop as client” on the checkout now reads “Shop as customer”. Nothing changes in how it works, and all settings are kept
 
 = 8.8 - 2026-11-28 =
