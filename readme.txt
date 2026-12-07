@@ -213,6 +213,7 @@ Check out the [PRO add-on FAQs](https://nakedcatplugins.com/faqs/shop-as-client-
 
 = TBA =
 * [TWEAK] The plugin is now called Shop as Customer for WooCommerce (formerly Shop as Client), and “Shop as client” on the checkout now reads “Shop as customer”. Nothing changes in how it works, and all settings are kept
+* [DEV] Tested up to WordPress 7.2-RC3-65782 and WooCommerce 11.4.0-beta.1
 
 = 8.8 - 2026-11-28 =
 * [FIX] After placing an order for a customer, or leaving the checkout without placing it, the staff member's next checkout no longer opens with that customer's email and addresses
