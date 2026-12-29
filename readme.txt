@@ -76,7 +76,7 @@ The [PRO add-on](https://wbds.pt/xeP) expands staff ordering workflows with powe
 
 * Live customer search with autocomplete results while typing
 * “Request payment by email” payment gateway to finalize orders and send payment links to customers
-* “Invoice or Purchase Order” payment gateway for orders to be invoiced later or already paid via PO, with an optional PO number field, and a “Payment already received” checkbox that automatically marks the order as paid when ticked
+* “Invoice or Purchase Order” payment gateway for orders to be invoiced later or already paid via PO, with an optional PO number field, and a “Payment already received” checkbox that automatically marks the order as paid when ticked, and your own introduction text for its order emails
 * Search registered customers by email address, name, company, billing and shipping addresses, or any other profile field
 * Optionally search on previous orders to find customers faster or previous guest orders
 * Allow staff to adjust product prices for special deals or negotiated orders (compatible with WooPayments multi-currency)
@@ -212,7 +212,12 @@ Check out the [PRO add-on FAQs](https://nakedcatplugins.com/faqs/shop-as-client-
 == Changelog ==
 
 = TBA =
+* [NEW] [PRO add-on](https://wbds.pt/xeP): Give the customer a percentage discount on the order from the cart or the checkout, chosen from a list you set, without creating a coupon
+* [NEW] [PRO add-on](https://wbds.pt/xeP): Write your own text for the customer’s order emails of Invoice or Purchase Order, in place of WooCommerce’s, which can say it is still waiting for payment
+* [NEW] [PRO add-on](https://wbds.pt/xeP): On the order screen, products whose price was changed in the cart show who changed it, the catalog price and the price charged
 * [TWEAK] At checkout, customers and visitors no longer download the plugin’s files, which only the people who place orders for customers need
+* [FIX] [PRO add-on](https://wbds.pt/xeP): With WPML, the payment instructions of Invoice or Purchase Order now use their translation
+* [FIX] [PRO add-on](https://wbds.pt/xeP): On the order received page of an order created with Shop as Customer, accented characters in the order confirmation text appeared garbled
 
 = 9.0 - 2026-12-07 =
 * [TWEAK] The plugin is now called Shop as Customer for WooCommerce (formerly Shop as Client), and “Shop as client” on the checkout now reads “Shop as customer”. Nothing changes in how it works, and all settings are kept
