@@ -4,7 +4,7 @@ Tags: shop as client, manual order, checkout, phone order, mail order
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 9.0
+Stable tag: 10.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -83,6 +83,8 @@ The [PRO add-on](https://wbds.pt/xeP) expands staff ordering workflows with powe
 * Choose which staff members can adjust prices, also after switching to a customer account with User Switching
 * Show the product’s Cost of Goods Sold (WooCommerce 9.5+) when adjusting its price, so staff can see the margin before granting a discount
 * Set guardrails on price changes: disallow free products, enforce a minimum markup above cost, or set a floor on the allowed discount
+* Give the customer a percentage discount on the whole order, from the cart or the checkout, without creating a coupon, and choose who can give it
+* See on the order screen which prices were changed in the cart, by whom, and from what catalog price
 
 **Advanced features for developers and power users**
 
@@ -211,13 +213,14 @@ Check out the [PRO add-on FAQs](https://nakedcatplugins.com/faqs/shop-as-client-
 
 == Changelog ==
 
-= TBA =
+= 10.0 - 2026-12-29 =
 * [NEW] [PRO add-on](https://wbds.pt/xeP): Give the customer a percentage discount on the order from the cart or the checkout, chosen from a list you set, without creating a coupon
 * [NEW] [PRO add-on](https://wbds.pt/xeP): Write your own text for the customer’s order emails of Invoice or Purchase Order, in place of WooCommerce’s, which can say it is still waiting for payment
 * [NEW] [PRO add-on](https://wbds.pt/xeP): On the order screen, products whose price was changed in the cart show who changed it, the catalog price and the price charged
 * [TWEAK] The plugin’s scripts and styles are now only served at checkout to logged in users who can shop as customer
 * [FIX] [PRO add-on](https://wbds.pt/xeP): With WPML, the payment instructions of Invoice or Purchase Order now use their translation
 * [FIX] [PRO add-on](https://wbds.pt/xeP): On the order received page of an order created with Shop as Customer, accented characters in the order confirmation text appeared garbled
+* [DEV] Tested up to WordPress 7.3-alpha-66092 and WooCommerce 11.4.1
 
 = 9.0 - 2026-12-07 =
 * [TWEAK] The plugin is now called Shop as Customer for WooCommerce (formerly Shop as Client), and “Shop as client” on the checkout now reads “Shop as customer”. Nothing changes in how it works, and all settings are kept
