@@ -74,6 +74,7 @@ The result is a clean, correct WooCommerce order created on behalf of the custom
 
 The [PRO add-on](https://wbds.pt/xeP) expands staff ordering workflows with powerful tools:
 
+* Give the customer a percentage discount on the whole order, from the cart or the checkout, without creating a coupon, and choose who can give it
 * Live customer search with autocomplete results while typing
 * “Request payment by email” payment gateway to finalize orders and send payment links to customers
 * “Invoice or Purchase Order” payment gateway for orders to be invoiced later or already paid via PO, with an optional PO number field, and a “Payment already received” checkbox that automatically marks the order as paid when ticked, and your own introduction text for its order emails
@@ -83,8 +84,11 @@ The [PRO add-on](https://wbds.pt/xeP) expands staff ordering workflows with powe
 * Choose which staff members can adjust prices, also after switching to a customer account with User Switching
 * Show the product’s Cost of Goods Sold (WooCommerce 9.5+) when adjusting its price, so staff can see the margin before granting a discount
 * Set guardrails on price changes: disallow free products, enforce a minimum markup above cost, or set a floor on the allowed discount
-* Give the customer a percentage discount on the whole order, from the cart or the checkout, without creating a coupon, and choose who can give it
 * See on the order screen which prices were changed in the cart, by whom, and from what catalog price
+
+**Discount the whole order, without coupons**
+
+Give your customer a percentage discount from the cart or the checkout, chosen from a list you set. There is no coupon to create, you choose which staff members can give it, and the order shows who did.
 
 **Advanced features for developers and power users**
 
