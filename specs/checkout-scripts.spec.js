@@ -112,6 +112,8 @@ async function placeOrder( page ) {
 		await page.waitForTimeout( 1500 );
 		expect( await page.evaluate( () => window.wp.data.select( 'wc/store/cart' ).getCustomerData().billingAddress.first_name ) ).toBe( 'Cliente' );
 	} ).toPass( { timeout: 30_000 } );
+	// WooCommerce can take a few seconds to return the shipping options for the address
+	await expect.poll( () => page.evaluate( () => window.wp.data.select( 'wc/store/cart' ).getShippingRates().some( ( pack ) => pack.shipping_rates.some( ( rate ) => rate.selected ) ) ), { timeout: 30_000 } ).toBe( true );
 	await expect( button ).toBeEnabled();
 
 	const sent = page.waitForRequest( ( request ) => /\/wc\/store\/v1\/checkout/.test( request.url() ) && 'POST' === request.method() && !! request.postDataJSON()?.payment_method );
