@@ -215,7 +215,7 @@ Check out the [PRO add-on FAQs](https://nakedcatplugins.com/faqs/shop-as-client-
 * [NEW] [PRO add-on](https://wbds.pt/xeP): Give the customer a percentage discount on the order from the cart or the checkout, chosen from a list you set, without creating a coupon
 * [NEW] [PRO add-on](https://wbds.pt/xeP): Write your own text for the customer’s order emails of Invoice or Purchase Order, in place of WooCommerce’s, which can say it is still waiting for payment
 * [NEW] [PRO add-on](https://wbds.pt/xeP): On the order screen, products whose price was changed in the cart show who changed it, the catalog price and the price charged
-* [TWEAK] At checkout, customers and visitors no longer download the plugin’s files, which only the people who place orders for customers need
+* [TWEAK] The plugin’s scripts and styles are now only served at checkout to logged in users who can shop as customer
 * [FIX] [PRO add-on](https://wbds.pt/xeP): With WPML, the payment instructions of Invoice or Purchase Order now use their translation
 * [FIX] [PRO add-on](https://wbds.pt/xeP): On the order received page of an order created with Shop as Customer, accented characters in the order confirmation text appeared garbled
 
