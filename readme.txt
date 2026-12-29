@@ -211,6 +211,9 @@ Check out the [PRO add-on FAQs](https://nakedcatplugins.com/faqs/shop-as-client-
 
 == Changelog ==
 
+= TBA =
+* [TWEAK] At checkout, customers and visitors no longer download the plugin’s files, which only the people who place orders for customers need
+
 = 9.0 - 2026-12-07 =
 * [TWEAK] The plugin is now called Shop as Customer for WooCommerce (formerly Shop as Client), and “Shop as client” on the checkout now reads “Shop as customer”. Nothing changes in how it works, and all settings are kept
 * [DEV] Tested up to WordPress 7.2-RC3-65782 and WooCommerce 11.4.0-beta.1

@@ -86,7 +86,7 @@ add_action(
 					&&
 					( ! has_block( 'woocommerce/checkout' ) ) // Not on the Blocks checkout
 				) {
-					wp_enqueue_script( 'shop-as-client', plugins_url( 'js/functions.js', __FILE__ ), array( 'jquery' ), '1.3.0', true );
+					wp_register_script( 'shop-as-client', plugins_url( 'js/functions.js', __FILE__ ), array( 'jquery' ), '1.3.0', true );
 					wp_localize_script(
 						'shop-as-client',
 						'shop_as_client',
@@ -98,6 +98,10 @@ add_action(
 							),
 						)
 					);
+					// The script only drives our fields, which only these users get
+					if ( shop_as_client_can_checkout() ) {
+						wp_enqueue_script( 'shop-as-client' );
+					}
 				}
 			}
 

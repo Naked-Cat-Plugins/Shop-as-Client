@@ -33,12 +33,25 @@ class ShopAsClient_Checkout_Blocks implements IntegrationInterface {
 	}
 
 	/**
+	 * Whether this visitor gets the block's frontend script, data and style.
+	 *
+	 * Ask it only while the page is being rendered, never on initialize(): the
+	 * shop_as_client_allow_checkout filter may depend on the page or the cart.
+	 * WooCommerce asks for the script handles and data as it renders the block.
+	 *
+	 * @return bool
+	 */
+	protected function is_needed() {
+		return (bool) shop_as_client_can_checkout();
+	}
+
+	/**
 	 * Returns an array of script handles to enqueue in the frontend context.
 	 *
 	 * @return string[]
 	 */
 	public function get_script_handles() {
-		return array( 'ptwoo-shop-as-client-block-frontend' );
+		return $this->is_needed() ? array( 'ptwoo-shop-as-client-block-frontend' ) : array();
 	}
 
 	/**
@@ -58,6 +71,11 @@ class ShopAsClient_Checkout_Blocks implements IntegrationInterface {
 	 * @return array
 	 */
 	public function get_script_data() {
+
+		// The block editor gets the data whoever is editing
+		if ( ! is_admin() && ! $this->is_needed() ) {
+			return array();
+		}
 
 		$data = array(
 			'canCheckout'         => wc_string_to_bool( shop_as_client_can_checkout() ),
@@ -184,7 +202,7 @@ class ShopAsClient_Checkout_Blocks implements IntegrationInterface {
 	 * @return void
 	 */
 	public function enqueue_block_frontend_styles() {
-		if ( has_block( 'woocommerce/checkout' ) || has_block( 'woocommerce/ptwoo-shop-as-client' ) ) {
+		if ( $this->is_needed() && ( has_block( 'woocommerce/checkout' ) || has_block( 'woocommerce/ptwoo-shop-as-client' ) ) ) {
 			wp_enqueue_style( 'ptwoo-shop-as-client-block-frontend-style' );
 		}
 	}
