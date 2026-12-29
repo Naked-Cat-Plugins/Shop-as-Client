@@ -48,6 +48,7 @@ test.afterAll( () => {
 } );
 
 test( 'a classic Shop as Customer order leaves the staff member their own details for the next checkout', async ( { page } ) => {
+	test.setTimeout( 90_000 );
 	const clientEmail = `${ client.login }@example.com`;
 
 	await nc.login( page );
@@ -84,8 +85,13 @@ test( 'a classic Shop as Customer order leaves the staff member their own detail
 	} );
 	// Wait for the order review refresh to finish before choosing the payment method.
 	await page.waitForFunction( () => ! document.querySelector( '.blockUI' ) );
-	await page.evaluate( () => window.jQuery( '#payment_method_bacs' ).prop( 'checked', true ).trigger( 'change' ) );
-	await page.waitForFunction( () => ! document.querySelector( '.blockUI' ) );
+	// A late order review refresh can put the default payment method back: choose until it stays
+	await expect( async () => {
+		await page.evaluate( () => window.jQuery( '#payment_method_bacs' ).trigger( 'click' ) );
+		await page.waitForTimeout( 1500 );
+		await page.waitForFunction( () => ! document.querySelector( '.blockUI' ) );
+		await expect( page.locator( '#payment_method_bacs' ) ).toBeChecked( { timeout: 500 } );
+	} ).toPass( { timeout: 20_000 } );
 	// Terms and conditions, when the install asks for them.
 	await page.evaluate( () => window.jQuery( '#terms' ).prop( 'checked', true ) );
 	await Promise.all( [ page.waitForURL( /order-received/, { timeout: 30_000 } ), page.click( '#place_order' ) ] );
